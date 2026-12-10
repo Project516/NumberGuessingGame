@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 Name:           numberguessinggame
-Version:        1.0.0
+Version:        0.1.14
 Release:        1%{?dist}
 Summary:        A simple number guessing game
 
@@ -50,5 +50,16 @@ chmod 755 %{buildroot}%{_bindir}/%{name}
 %{_datadir}/games/%{name}/game.jar
 
 %changelog
-* Tue Dec 03 2024 2026 project516 <project516@project516.dev> - 1.0.0-1
+* Thu Dec 10 2026 project516 <project516@project516.dev> - 0.1.14-1
+- Package and app versions now match the release
+- Security update to Guava 33.8.0 and other dependency updates
+
+* Fri Nov 20 2026 project516 <project516@project516.dev> - 0.1.13-1
+- Add an AppImage build
+- Bundled JREs include the fix for CVE-2026-114938
+
+* Fri Jul 24 2026 project516 <project516@project516.dev> - 0.1.12-1
+- Dependency updates and typo fixes
+
+* Tue Dec 03 2024 project516 <project516@project516.dev> - 1.0.0-1
 - Initial Fedora package release
