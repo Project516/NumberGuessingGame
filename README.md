@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2026 Project516 <138796702+Project516@users.noreply.github.com>
+SPDX-FileCopyrightText: 2026 project516 <project516@project516.dev>
 
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
@@ -182,7 +182,7 @@ The game automatically tracks high scores (games won with the least guesses). Hi
 [SDKMAN!](https://sdkman.io) is the recommended way to install Java and Gradle:
 
 ```
-sdk install java 25.0.2-tem
+sdk install java
 ```
 
 Alternatively, install Eclipse Temurin JDK directly from https://adoptium.net/

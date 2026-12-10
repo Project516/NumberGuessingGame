@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Project516 <138796702+Project516@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2026 project516 <project516@project516.dev>
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -16,12 +16,4 @@ class ReadVersionFileTest {
         assertNotNull(version, "Version should not be null");
         assertFalse(version.isEmpty(), "Version should not be empty");
     }
-    /*
-    @Test
-    void readVersionReturnsRolling() {
-        ReadVersionFile versionFile = new ReadVersionFile();
-        String version = versionFile.readVersion();
-        assertEquals("rolling", version, "Version should be 'rolling'");
-    }
-    */
 }
