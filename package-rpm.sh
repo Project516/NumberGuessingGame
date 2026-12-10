@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# SPDX-FileCopyrightText: 2025 Project516 <138796702+Project516@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2026 project516 <project516@project516.dev>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 

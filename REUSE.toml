@@ -1,24 +1,24 @@
 version = 1
 SPDX-PackageName = "NumberGuessingGame"
-SPDX-PackageSupplier = "Project516 <138796702+Project516@users.noreply.github.com>"
+SPDX-PackageSupplier = "project516 <project516@project516.dev>
 SPDX-PackageDownloadLocation = "https://github.com/Project516/NumberGuessingGame"
 
 [[annotations]]
 path = [".idea/**", ".vscode/**", "renovate.json"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2025 Project516 <138796702+Project516@users.noreply.github.com>"
+SPDX-FileCopyrightText = "2026 project516 <project516@project516.dev>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
 path = ["app/src/main/resources/version.txt"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2025 Project516 <138796702+Project516@users.noreply.github.com>"
+SPDX-FileCopyrightText = "2026 project516 <project516@project516.dev>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
 path = ["debian-package/DEBIAN/control"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2025 Project516 <138796702+Project516@users.noreply.github.com>"
+SPDX-FileCopyrightText = "2026 project516 <project516@project516.dev>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
@@ -30,5 +30,5 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 path = ["appimage/AppImageBuilder.yml", "appimage/dev.project516.NumberGuessingGame.desktop", "appimage/icon.png"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Project516 <138796702+Project516@users.noreply.github.com>"
+SPDX-FileCopyrightText = "2026 project516 <project516@project516.dev>"
 SPDX-License-Identifier = "GPL-3.0-or-later"

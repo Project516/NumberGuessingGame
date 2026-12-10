@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Project516 <138796702+Project516@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2026 project516 <project516@project516.dev>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -50,5 +50,5 @@ chmod 755 %{buildroot}%{_bindir}/%{name}
 %{_datadir}/games/%{name}/game.jar
 
 %changelog
-* Tue Dec 03 2024 Project516 <138796702+Project516@users.noreply.github.com> - 1.0.0-1
+* Tue Dec 03 2024 2026 project516 <project516@project516.dev> - 1.0.0-1
 - Initial Fedora package release
