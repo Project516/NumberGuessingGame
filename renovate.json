@@ -3,5 +3,16 @@
   "extends": [
     "config:recommended"
   ],
-  "automerge": true
+  "automerge": true,
+  "minimumReleaseAge": "3 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "google-java-format version pinned in the Spotless config",
+      "managerFilePatterns": ["/(^|/)build\\.gradle$/"],
+      "matchStrings": ["googleJavaFormat\\('(?<currentValue>[^']+)'\\)"],
+      "depNameTemplate": "com.google.googlejavaformat:google-java-format",
+      "datasourceTemplate": "maven"
+    }
+  ]
 }
