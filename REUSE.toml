@@ -1,6 +1,6 @@
 version = 1
 SPDX-PackageName = "NumberGuessingGame"
-SPDX-PackageSupplier = "project516 <project516@project516.dev>
+SPDX-PackageSupplier = "project516 <project516@project516.dev>"
 SPDX-PackageDownloadLocation = "https://github.com/Project516/NumberGuessingGame"
 
 [[annotations]]
