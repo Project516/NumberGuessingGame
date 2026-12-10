@@ -30,6 +30,10 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
+    # The build runs spotlessApply first, so check formatting on its own.
+    - name: Check formatting
+      run: ./gradlew spotlessCheck
+
     - name: Build with Gradle Wrapper
       run: ./gradlew build
 

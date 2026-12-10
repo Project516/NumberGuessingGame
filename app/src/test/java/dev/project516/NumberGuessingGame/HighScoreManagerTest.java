@@ -38,11 +38,10 @@ class HighScoreManagerTest {
     @Test
     void testHighScoreManagerCreation() {
         cleanup();
-        assertDoesNotThrow(
-                () -> {
-                    HighScoreManager manager = new HighScoreManager(TEST_CONFIG_DIR);
-                    assertNotNull(manager);
-                });
+        assertDoesNotThrow(() -> {
+            HighScoreManager manager = new HighScoreManager(TEST_CONFIG_DIR);
+            assertNotNull(manager);
+        });
     }
 
     @Test
