@@ -1,9 +1,0 @@
-# SPDX-FileCopyrightText: 2026 project516 <project516@project516.dev>
-#
-# SPDX-License-Identifier: GPL-3.0-or-later
-
-[versions]
-guava = "33.8.0-jre"
-
-[libraries]
-guava = { module = "com.google.guava:guava", version.ref = "guava" }

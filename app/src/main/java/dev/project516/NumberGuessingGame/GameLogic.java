@@ -50,7 +50,6 @@ public class GameLogic {
                 numOfGuesses++;
                 System.out.println("Took you " + numOfGuesses + " guesses!");
 
-                // Handle high score
                 if (highScoreManager != null) {
                     String username = Username.promptUsername(scan);
                     if (highScoreManager.addHighScore(username, numOfGuesses)) {

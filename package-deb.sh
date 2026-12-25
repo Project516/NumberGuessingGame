@@ -35,7 +35,6 @@ cp LICENSE debian-package/usr/share/games/numberguessinggame/LICENSE
 # Set correct permissions for Debian package
 echo "Setting file permissions..."
 chmod 755 debian-package/DEBIAN
-chmod 755 debian-package/DEBIAN/postinst
 chmod 755 debian-package/usr/games/numberguessinggame
 
 # Build the .deb package using dpkg-deb

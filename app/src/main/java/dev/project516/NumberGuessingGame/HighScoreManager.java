@@ -149,18 +149,4 @@ public class HighScoreManager {
     public List<HighScore> getAllHighScores() {
         return new ArrayList<>(highScores);
     }
-
-    /**
-     * Checks if a given number of guesses qualifies as a high score.
-     *
-     * @param numberOfGuesses the number of guesses to check
-     * @return true if this would be a high score, false otherwise
-     */
-    public boolean isHighScore(int numberOfGuesses) {
-        if (highScores.size() < MAX_HIGH_SCORES) {
-            return true;
-        }
-        HighScore lowestHighScore = highScores.get(highScores.size() - 1);
-        return numberOfGuesses < lowestHighScore.getNumberOfGuesses();
-    }
 }
