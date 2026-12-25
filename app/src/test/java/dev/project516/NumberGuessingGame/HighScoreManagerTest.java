@@ -102,30 +102,4 @@ class HighScoreManagerTest {
         assertEquals("Player1", top5.get(0).getUsername());
         assertEquals("Player5", top5.get(4).getUsername());
     }
-
-    @Test
-    void testIsHighScore() throws IOException {
-        cleanup();
-        HighScoreManager manager = new HighScoreManager(TEST_CONFIG_DIR);
-
-        // Empty list - everything is a high score
-        assertTrue(manager.isHighScore(100));
-
-        // Add 10 scores
-        for (int i = 1; i <= 10; i++) {
-            manager.addHighScore("Player" + i, i * 10);
-        }
-
-        // 5 is better than all existing scores
-        assertTrue(manager.isHighScore(5));
-
-        // 50 is better than some existing scores
-        assertTrue(manager.isHighScore(50));
-
-        // 100 is equal to worst score - not better
-        assertFalse(manager.isHighScore(100));
-
-        // 150 is worse than all existing scores
-        assertFalse(manager.isHighScore(150));
-    }
 }

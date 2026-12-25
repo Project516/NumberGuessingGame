@@ -14,7 +14,6 @@ import javax.swing.*;
  * number guessing game with visual feedback and menu options.
  */
 public class GUI extends JFrame {
-    // Game state
     private int targetNumber;
     private int numberOfGuesses;
     private RandomNumber randomGenerator;
@@ -22,7 +21,6 @@ public class GUI extends JFrame {
     private GameInfo gameInfo;
     private HighScoreManager highScoreManager;
 
-    // UI Components
     private JTextField guessField;
     private JButton submitButton;
     private JButton newGameButton;
@@ -38,12 +36,10 @@ public class GUI extends JFrame {
     public GUI() {
         super("Number Guessing Game");
 
-        // Initialize game objects
         randomGenerator = new RandomNumber();
         guessChecker = new CheckGuess();
         gameInfo = new GameInfo();
 
-        // Initialize high score manager
         try {
             highScoreManager = new HighScoreManager();
         } catch (Exception e) {
@@ -52,19 +48,15 @@ public class GUI extends JFrame {
             highScoreManager = null;
         }
 
-        // Set up the frame
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(500, 400);
         setLocationRelativeTo(null); // Center on screen
         setResizable(false);
 
-        // Create menu bar
         createMenuBar();
 
-        // Create main panel
         createMainPanel();
 
-        // Start new game
         startNewGame();
 
         setVisible(true);
@@ -74,7 +66,6 @@ public class GUI extends JFrame {
     private void createMenuBar() {
         JMenuBar menuBar = new JMenuBar();
 
-        // File menu
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F);
 
@@ -90,7 +81,6 @@ public class GUI extends JFrame {
         exitItem.addActionListener(e -> System.exit(0));
         fileMenu.add(exitItem);
 
-        // View menu
         JMenu viewMenu = new JMenu("View");
         viewMenu.setMnemonic(KeyEvent.VK_V);
 
@@ -98,7 +88,6 @@ public class GUI extends JFrame {
         highScoresItem.addActionListener(e -> showHighScores());
         viewMenu.add(highScoresItem);
 
-        // Help menu
         JMenu helpMenu = new JMenu("Help");
         helpMenu.setMnemonic(KeyEvent.VK_H);
 
@@ -119,7 +108,6 @@ public class GUI extends JFrame {
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // Title label
         JLabel titleLabel = new JLabel("Number Guessing Game");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -127,7 +115,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        // Instructions label
         JLabel instructionsLabel = new JLabel("Guess a number between 1 and 100!");
         instructionsLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         instructionsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -135,7 +122,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 30)));
 
-        // Guess count label
         guessCountLabel = new JLabel("Number of guesses: 0");
         guessCountLabel.setFont(new Font("Arial", Font.PLAIN, 12));
         guessCountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -143,7 +129,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        // Prompt label
         promptLabel = new JLabel("Enter your guess:");
         promptLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         promptLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -151,7 +136,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 10)));
 
-        // Input panel
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
 
@@ -169,7 +153,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        // Feedback label
         feedbackLabel = new JLabel(" ");
         feedbackLabel.setFont(new Font("Arial", Font.BOLD, 16));
         feedbackLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -177,7 +160,6 @@ public class GUI extends JFrame {
 
         mainPanel.add(Box.createRigidArea(new Dimension(0, 30)));
 
-        // New game button
         newGameButton = new JButton("New Game");
         newGameButton.setFont(new Font("Arial", Font.PLAIN, 14));
         newGameButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -239,14 +221,12 @@ public class GUI extends JFrame {
         } else if (guess < targetNumber) {
             showFeedback("Too low! Try a higher number.", new Color(30, 144, 255)); // Blue
         } else {
-            // Correct guess
             showFeedback("Congratulations! You guessed it!", new Color(0, 128, 0)); // Green
             guessField.setEnabled(false);
             submitButton.setEnabled(false);
             newGameButton.setVisible(true);
             newGameButton.requestFocus();
 
-            // Handle high score
             handleHighScore();
         }
 
@@ -294,7 +274,6 @@ public class GUI extends JFrame {
      */
     private void handleHighScore() {
         if (highScoreManager == null) {
-            // Show basic congratulations dialog if high score system is unavailable
             String message =
                     String.format(
                             "You guessed the number in %d %s!",
@@ -304,7 +283,6 @@ public class GUI extends JFrame {
             return;
         }
 
-        // Prompt for username
         String username =
                 JOptionPane.showInputDialog(
                         this,
@@ -314,7 +292,6 @@ public class GUI extends JFrame {
                         "Congratulations!",
                         JOptionPane.QUESTION_MESSAGE);
 
-        // Validate username
         if (username != null && Username.isValid(username)) {
             highScoreManager.addHighScore(username, numberOfGuesses);
             showHighScores();
@@ -357,25 +334,5 @@ public class GUI extends JFrame {
         } catch (Exception e) {
             return "Unknown";
         }
-    }
-
-    /**
-     * Creates and displays the GUI window. This method should be called on the Event Dispatch
-     * Thread for thread safety.
-     */
-    public void createWindow() {
-        // This method is kept for backwards compatibility
-        // The constructor already makes the window visible
-    }
-
-    /**
-     * Main method for testing the GUI. Creates and displays the game window on the Event Dispatch
-     * Thread.
-     *
-     * @param args command line arguments (not used)
-     */
-    public static void main(String[] args) {
-        // Use SwingUtilities to ensure thread safety
-        SwingUtilities.invokeLater(() -> new GUI());
     }
 }

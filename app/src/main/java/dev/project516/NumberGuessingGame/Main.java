@@ -20,7 +20,6 @@ public class Main {
      * @param args command line arguments. Use --console to run the console version of the game.
      */
     public static void main(String[] args) {
-        // Check if console mode is requested
         boolean consoleMode = false;
         if (args.length > 0) {
             for (String arg : args) {
@@ -32,11 +31,9 @@ public class Main {
         }
 
         if (consoleMode) {
-            // Run console version
             NumberGuessingGame game = new NumberGuessingGame();
             game.run();
         } else {
-            // Run GUI version (default)
             SwingUtilities.invokeLater(() -> new GUI());
         }
     }
